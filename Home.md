@@ -51,11 +51,11 @@ console.log(result.unwrap()); // 5
 
 ## Documentation
 
-- [Installation](./Installation.md) — how to install with npm, yarn, pnpm, or JSR.
-- [Option](./Option.md) — full API reference for the `Option<T>` monad.
-- [Result](./Result.md) — full API reference for the `Result<T, E>` monad.
-- [match](./match.md) — type-safe pattern matching with `match()`.
-- [Examples](./Examples.md) — worked examples for common patterns.
+- [Installation](Installation) — how to install with npm, yarn, pnpm, or JSR.
+- [Option](Option) — full API reference for the `Option<T>` monad.
+- [Result](Result) — full API reference for the `Result<T, E>` monad.
+- [match](match) — type-safe pattern matching with `match()`.
+- [Examples](Examples) — worked examples for common patterns.
 
 ## License
 

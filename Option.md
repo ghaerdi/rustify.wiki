@@ -117,6 +117,6 @@
 
 ## See Also
 
-- [Result](./Result.md)
-- [match](./match.md)
-- [Home](./Home.md)
+- [Result](Result)
+- [match](match)
+- [Home](Home)

@@ -67,7 +67,7 @@ alone is a compile error naming the missing variant
 
 ## See Also
 
-- [Option](./Option.md)
-- [Result](./Result.md)
-- [Examples](./Examples.md)
-- [Home](./Home.md)
+- [Option](Option)
+- [Result](Result)
+- [Examples](Examples)
+- [Home](Home)

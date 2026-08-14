@@ -160,7 +160,7 @@ console.log(label(None())); // "none"
 
 ## See Also
 
-- [Option](./Option.md)
-- [Result](./Result.md)
-- [match](./match.md)
-- [Home](./Home.md)
+- [Option](Option)
+- [Result](Result)
+- [match](match)
+- [Home](Home)

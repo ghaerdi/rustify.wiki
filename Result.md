@@ -98,6 +98,6 @@ which hand the unwrapped value or error to the handler).
 
 ## See Also
 
-- [Option](./Option.md)
-- [match](./match.md)
-- [Home](./Home.md)
+- [Option](Option)
+- [match](match)
+- [Home](Home)
