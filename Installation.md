@@ -11,6 +11,8 @@ npm install @ghaerdi/rustify
 yarn add @ghaerdi/rustify
 # or
 pnpm add @ghaerdi/rustify
+# or
+bun add @ghaerdi/rustify
 ```
 
 ## jsr
@@ -19,4 +21,6 @@ pnpm add @ghaerdi/rustify
 npx jsr add @ghaerdi/rustify
 # or
 deno add @ghaerdi/rustify
+# or
+bunx jsr add @ghaerdi/rustify
 ```
