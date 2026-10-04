@@ -36,6 +36,10 @@
   `fn()` if `None`.
 - `unwrapOrDefault()`: Returns the `Some` value or throws (no `Default` trait
   in TypeScript).
+- `asSlice()`: Returns `[value]` for `Some` and `[]` for `None`, mirroring Rust's
+  `Option::as_slice` (stabilized in Rust 1.75). Treats an `Option` as a
+  zero-or-one-element collection, which is handy in a `flatMap` over an array of
+  options.
 
 ## Mapping & Transformation
 
@@ -112,11 +116,28 @@
 
 - `Option.fromNullable(fn)`: Wraps a function that might return `null` or
   `undefined`. Returns `Some(value)` or `None`.
+- `Option.all(results)`: Combines an array (or tuple) of `Option`s into a single
+  `Option`, returning `None` if any element is `None`. A literal array keeps its
+  tuple type.
+- `Option.traverse(items, fn)`: Maps each element of `items` through a function
+  returning an `Option`, then combines the results (map + `all`). `fn` stops
+  being called as soon as one element yields `None`.
 - `Option.isOption(value)`: Type guard, returns `true` if `value` is `Some` or
   `None`.
+
+`Option.all` and `Option.traverse` are not Rust `Option` methods — Rust reaches
+the same behaviour with `iter().map(fn).collect()`.
+
+```typescript
+Option.all([Some<number>(1), Some<string>("a")]).unwrap(); // [1, "a"] — typed [number, string]
+Option.all([Some<number>(1), None<number>()]).isNone(); // true
+
+Option.traverse([1, 2, 3], (n) => (n > 0 ? Some(n * 2) : None())).unwrap(); // [2, 4, 6]
+```
 
 ## See Also
 
 - [Result](Result)
 - [match](match)
+- [Immutable & Mutable](ImmutableMutable)
 - [Home](Home)

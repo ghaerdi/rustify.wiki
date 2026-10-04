@@ -28,6 +28,12 @@ functional programming patterns for safer code. This allows you to:
   provide simple ways to convert potentially unsafe operations.
 - **Destructure results easily:** Use `asTuple()` for Go-style `[err, val]`
   destructuring, or `asObject()` if you prefer `{ error, value }` destructuring.
+- **Aggregate collections:** `Result.all`, `Result.traverse`, `Option.all` and
+  `Option.traverse` collect arrays of results in one call, short-circuiting on
+  the first failure.
+- **Enforce deep immutability:** `Immutable<T>` recursively makes all properties
+  `readonly` and converts mutable collections (`Array`, `Map`, `Set`) to their
+  readonly counterparts — with `Mutable<T>` as the escape hatch.
 
 ## Quick Start
 
@@ -51,10 +57,16 @@ console.log(result.unwrap()); // 5
 
 ## Documentation
 
-- [Installation](Installation) — how to install with npm, yarn, pnpm, or JSR.
+This wiki is the **full API reference** for the library; the repository
+`README` keeps a condensed overview (intro, install, a basic usage example) and
+links back here.
+
+- [Installation](Installation) — how to install with npm or JSR.
 - [Option](Option) — full API reference for the `Option<T>` monad.
 - [Result](Result) — full API reference for the `Result<T, E>` monad.
 - [match](match) — type-safe pattern matching with `match()`.
+- [Immutable & Mutable](ImmutableMutable) — the `Immutable<T>` / `Mutable<T>`
+  type-level helpers.
 - [Examples](Examples) — worked examples for common patterns.
 
 ## License

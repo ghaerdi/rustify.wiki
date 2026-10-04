@@ -90,14 +90,36 @@ which hand the unwrapped value or error to the handler).
 ## Static Methods on `Result`
 
 - `Result.from(fn, errorTransform?)`: Wraps a sync function that might throw.
-  Returns `Ok(result)` or `Err(error)`.
-- `Result.fromAsync(fn, errorTransform?)`: Wraps an async function returning a
-  Promise. Returns `Promise<Result>`.
+  Returns `Ok(result)` or `Err(error)`. Executes `fn` immediately; if `fn`
+  already returns a `Result`, that value is passed through instead of being
+  wrapped a second time. Without `errorTransform`, a thrown `Error` becomes its
+  `message`, and any other thrown value becomes the error as-is.
+- `Result.fromAsync(fn, errorTransform?)`: Async counterpart of `from` — wraps a
+  function returning a `Promise`. Returns `Promise<Result>`, resolving to `Err`
+  on rejection, with the same default `errorTransform`.
+- `Result.all(results)`: Combines an array (or tuple) of `Result`s into a single
+  `Result`, short-circuiting on the first `Err`. A literal array keeps its tuple
+  type, and the error types across elements unify into a union.
+- `Result.traverse(items, fn)`: Maps each element of `items` through a function
+  returning a `Result`, then combines the results (map + `all`). `fn` stops
+  being called as soon as one element yields `Err`.
 - `Result.isResult(value)`: Type guard, returns `true` if `value` is `Ok` or
   `Err`.
+
+`Result.all` and `Result.traverse` are not Rust `Result` methods — Rust reaches
+the same behaviour with `iter().map(fn).collect()`.
+
+```typescript
+Result.all([Ok<number>(1), Ok<string>("a")]).unwrap(); // [1, "a"] — typed [number, string]
+Result.all([Ok<number>(1), Err<string>("boom")]).unwrapErr(); // "boom"
+Result.all([]).unwrap(); // []
+
+Result.traverse(["1", "2"], (s) => Result.from(() => JSON.parse(s))).unwrap(); // [1, 2]
+```
 
 ## See Also
 
 - [Option](Option)
 - [match](match)
+- [Immutable & Mutable](ImmutableMutable)
 - [Home](Home)

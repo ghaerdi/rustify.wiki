@@ -5,6 +5,7 @@ Import `match` and `P` from `@ghaerdi/rustify/match`.
 - [Matching](#matching)
 - [Terminals](#terminals)
 - [Option/Result patterns](#optionresult-patterns)
+- [Importing: keep one entry point](#importing-keep-one-entry-point)
 - [Patterns (the `P` namespace)](#patterns-the-p-namespace)
 - [Types](#types)
 
@@ -32,12 +33,16 @@ Import `match` and `P` from `@ghaerdi/rustify/match`.
 ## Option/Result patterns
 
 `Option.some`, `Option.none`, `Result.ok` and `Result.err` match the
-respective variant and pass the **unwrapped** value (or error) to the handler
-— `n` below is `number`, not `Option<number>`:
+respective variant and pass the **unwrapped** value (or error) to the handler:
 
 ```typescript
+import { None, Option, Some } from "@ghaerdi/rustify";
+import { match } from "@ghaerdi/rustify/match";
+
+const opt: Option<number> = Some(1.5);
+
 match(opt)
-  .with(Option.some, (n) => n.toFixed(2))
+  .with(Option.some, (n) => n.toFixed(2)) // n is number, not Option<number>
   .with(Option.none, () => "none")
   .exhaustive();
 ```
@@ -45,6 +50,29 @@ match(opt)
 These patterns are **per-variant**: `.with(Option.some, ...).exhaustive()`
 alone is a compile error naming the missing variant
 (`NeverCase<"NonExhaustive: unhandled case { __tag: none }">`).
+
+## Importing: keep one entry point
+
+The library exposes five entry points — the package root, plus `./option`,
+`./result`, `./match` and `./immutable`. Patterns are tagged with a
+**global** symbol (`Symbol.for("rustify.match.pattern")`), so `Option.some`,
+`Result.ok`, etc. are recognized across every entry point. Importing `match`
+from the root or from `@ghaerdi/rustify/match` — and mixing the two — works.
+
+Older versions (up to and including `2.2.1`) tagged patterns with a plain
+`Symbol(...)`, which created a *unique* symbol per bundle. Mixing imports from
+the root with imports from `/match` (or `/option`, `/result`) made the matcher
+reject its own patterns, failing at runtime with:
+
+```
+No pattern matched the value {}
+```
+
+This was fixed in **`2.2.2`**, so upgrade to `2.2.2` or later if you hit that
+message. As a habit, still prefer importing everything for one module from a
+single entry point — `@ghaerdi/rustify/match` for `match`/`P`,
+`@ghaerdi/rustify` for `Option`/`Result` — which keeps your dependency graph
+narrower and avoids pulling in both copies of the package.
 
 ## Patterns (the `P` namespace)
 
