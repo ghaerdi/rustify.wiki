@@ -67,6 +67,8 @@ links back here.
 - [match](match) — type-safe pattern matching with `match()`.
 - [Immutable & Mutable](ImmutableMutable) — the `Immutable<T>` / `Mutable<T>`
   type-level helpers.
+- [Patterns](Patterns) — five patterns for robust TypeScript: discriminated
+  unions, `Result`/`Option`, exhaustive matching, immutability, boundary parsing.
 - [Examples](Examples) — worked examples for common patterns.
 
 ## License
